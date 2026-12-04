@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color: #eef0ff;
+  background: #0b0d21;
+}
+
+header,
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2rem, 8vw, 3rem);
+  margin: 0.5rem 0;
+  color: #ffd27a;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  max-height: 16rem;
+  height: auto;
+  margin: 1rem auto;
+}
+
+section {
+  background: #181b3a;
+  border: 1px solid #343970;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+#answer-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid #343970;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+#answer-options label:hover {
+  background: #262a57;
+}
+
+#add-form label {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #343970;
+  border-radius: 8px;
+}
+
+button {
+  font: inherit;
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: #ffd27a;
+  color: #0b0d21;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffe2a8;
+}
+
+.error {
+  color: #ff9a9a;
+}
+
+#score-text {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 30rem) {
+  body {
+    padding: 0.5rem;
+  }
+
+  section {
+    padding: 1rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}
