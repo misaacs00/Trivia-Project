@@ -49,7 +49,7 @@ let score = 0;
 
 // Reset and begin new game
 function startGame() {
-  gameQuestions = pickQuestions(defaultQuestions);
+  gameQuestions = pickQuestions([...defaultQuestions, ...savedQuestions]);
   currentIndex = 0;
   score = 0;
   resultsSection.hidden = true;
@@ -104,5 +104,51 @@ quizForm.addEventListener("submit", (event) => {
 });
 
 playAgainButton.addEventListener("click", startGame);
+
+const STORAGE_KEY = "spaceTriviaQuestions";
+
+const addForm = document.getElementById("add-form");
+const addMessage = document.getElementById("add-message");
+
+// Read saved questions; use an empty list if there are none or they can't be read
+function loadQuestions() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+const savedQuestions = loadQuestions();
+
+addForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const question = document.getElementById("new-question").value.trim();
+  const answers = [0, 1, 2, 3].map((i) => document.getElementById(`answer-${i}`).value.trim());
+  const correct = document.getElementById("correct-answer").value;
+
+  if (!question || answers.includes("") || correct === "") {
+    addMessage.className = "error";
+    addMessage.textContent = "Please fill out every field.";
+    return;
+  }
+
+  savedQuestions.push({ question, answers, correct: Number(correct) });
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedQuestions));
+  } catch {
+    savedQuestions.pop();
+    addMessage.className = "error";
+    addMessage.textContent = "Your browser could not save the question.";
+    return;
+  }
+
+  addForm.reset();
+  addMessage.className = "";
+  addMessage.textContent = "Question saved! It can appear from your next game.";
+});
 
 startGame();
