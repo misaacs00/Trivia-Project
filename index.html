@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Trivia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Space Trivia</h1>
+    <p>How well do you know the universe? Answer 10 questions and find out.</p>
+    <img src="saturn.png">
+  </header>
+
+  <main>
+    <!-- Quiz screen -->
+    <section id="quiz-section">
+      <p id="progress"></p>
+      <form id="quiz-form">
+        <fieldset>
+          <legend id="question-text"></legend>
+          <div id="answer-options"></div>
+        </fieldset>
+        <p id="quiz-error" class="error" role="alert"></p>
+        <button type="submit">Submit Answer</button>
+      </form>
+    </section>
+
+    <!-- Results screen -->
+    <section id="results-section" hidden>
+      <h2>Results</h2>
+      <p id="score-text"></p>
+      <button type="button" id="play-again">Play Again</button>
+    </section>
+
+    <!-- Add a question -->
+    <section id="add-section">
+      <h2>Add Your Own Question</h2>
+      <form id="add-form">
+        <label for="new-question">Question</label>
+        <input type="text" id="new-question" required>
+
+        <label for="answer-0">Answer 1</label>
+        <input type="text" id="answer-0" required>
+
+        <label for="answer-1">Answer 2</label>
+        <input type="text" id="answer-1" required>
+
+        <label for="answer-2">Answer 3</label>
+        <input type="text" id="answer-2" required>
+
+        <label for="answer-3">Answer 4</label>
+        <input type="text" id="answer-3" required>
+
+        <label for="correct-answer">Correct answer</label>
+        <select id="correct-answer" required>
+          <option value="">Choose one</option>
+          <option value="0">Answer 1</option>
+          <option value="1">Answer 2</option>
+          <option value="2">Answer 3</option>
+          <option value="3">Answer 4</option>
+        </select>
+
+        <p id="add-message" role="status"></p>
+        <button type="submit">Add Question</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
