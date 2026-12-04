@@ -1,0 +1,34 @@
+const defaultQuestions = [
+  { question: "Which planet is closest to the Sun?", answers: ["Venus", "Mercury", "Mars", "Earth"], correct: 1 },
+  { question: "Which is the largest planet in our solar system?", answers: ["Saturn", "Neptune", "Jupiter", "Uranus"], correct: 2 },
+  { question: "Which planet is known as the Red Planet?", answers: ["Mars", "Venus", "Jupiter", "Mercury"], correct: 0 },
+  { question: "Which is the hottest planet in our solar system?", answers: ["Mercury", "Mars", "Jupiter", "Venus"], correct: 3 },
+  { question: "What is the name of our galaxy?", answers: ["Andromeda", "Milky Way", "Triangulum", "Whirlpool"], correct: 1 },
+  { question: "Who was the first person to walk on the Moon?", answers: ["Buzz Aldrin", "Yuri Gagarin", "Neil Armstrong", "John Glenn"], correct: 2 },
+  { question: "Who was the first human in space?", answers: ["Yuri Gagarin", "Alan Shepard", "Neil Armstrong", "Valentina Tereshkova"], correct: 0 },
+  { question: "What is Saturn's largest moon?", answers: ["Europa", "Titan", "Ganymede", "Triton"], correct: 1 },
+  { question: "What was the first artificial satellite to orbit Earth?", answers: ["Explorer 1", "Voyager 1", "Sputnik 1", "Hubble"], correct: 2 },
+  { question: "About how long does sunlight take to reach Earth?", answers: ["8 minutes", "8 seconds", "8 hours", "8 days"], correct: 0 },
+  { question: "Which planet rotates tipped almost on its side?", answers: ["Neptune", "Mars", "Venus", "Uranus"], correct: 3 },
+  { question: "What is the largest volcano on Mars?", answers: ["Mauna Loa", "Olympus Mons", "Etna", "Maxwell Montes"], correct: 1 },
+  { question: "What does a light year measure?", answers: ["Time", "Brightness", "Distance", "Speed"], correct: 2 },
+  { question: "Who was the first Canadian to walk in space?", answers: ["Chris Hadfield", "Marc Garneau", "Roberta Bondar", "Julie Payette"], correct: 0 },
+  { question: "What is the farthest planet from the Sun?", answers: ["Uranus", "Saturn", "Pluto", "Neptune"], correct: 3 }
+];
+
+const QUESTIONS_PER_GAME = 10;
+
+// Returns a shuffled copy of array
+function shuffle(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Shuffle the array, then take the first 10
+function pickQuestions(questions) {
+  return shuffle(questions).slice(0, QUESTIONS_PER_GAME);
+}
