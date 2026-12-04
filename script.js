@@ -32,3 +32,77 @@ function shuffle(array) {
 function pickQuestions(questions) {
   return shuffle(questions).slice(0, QUESTIONS_PER_GAME);
 }
+
+const quizSection = document.getElementById("quiz-section");
+const resultsSection = document.getElementById("results-section");
+const quizForm = document.getElementById("quiz-form");
+const progress = document.getElementById("progress");
+const questionText = document.getElementById("question-text");
+const answerOptions = document.getElementById("answer-options");
+const quizError = document.getElementById("quiz-error");
+const scoreText = document.getElementById("score-text");
+const playAgainButton = document.getElementById("play-again");
+
+let gameQuestions = [];
+let currentIndex = 0;
+let score = 0;
+
+// Reset and begin new game
+function startGame() {
+  gameQuestions = pickQuestions(defaultQuestions);
+  currentIndex = 0;
+  score = 0;
+  resultsSection.hidden = true;
+  quizSection.hidden = false;
+  showQuestion();
+}
+
+// Display current question with radio buttons
+function showQuestion() {
+  const current = gameQuestions[currentIndex];
+  progress.textContent = `Question ${currentIndex + 1} of ${gameQuestions.length}`;
+  questionText.textContent = current.question;
+  answerOptions.innerHTML = "";
+  quizError.textContent = "";
+
+  current.answers.forEach((answer, index) => {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "answer";
+    radio.value = index;
+    label.append(radio, answer);
+    answerOptions.append(label);
+  });
+}
+
+function showResults() {
+  quizSection.hidden = true;
+  resultsSection.hidden = false;
+  scoreText.textContent = `You answered ${score} out of ${gameQuestions.length} correctly.`;
+}
+
+quizForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const selected = quizForm.querySelector('input[name="answer"]:checked');
+  if (!selected) {
+    quizError.textContent = "Please choose an answer.";
+    return;
+  }
+
+  if (Number(selected.value) === gameQuestions[currentIndex].correct) {
+    score++;
+  }
+  currentIndex++;
+
+  if (currentIndex < gameQuestions.length) {
+    showQuestion();
+  } else {
+    showResults();
+  }
+});
+
+playAgainButton.addEventListener("click", startGame);
+
+startGame();
